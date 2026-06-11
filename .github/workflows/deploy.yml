@@ -1,16 +1,27 @@
-name: Build & Deploy to Hostinger
+name: Build static site into /public
 
-# Builds the static export in CI (where npm is modern) and uploads ONLY the
-# finished files in ./out to Hostinger over FTP. Hostinger itself never runs
-# npm install / next build — that is what caused the "Invalid Version" error.
+# Builds the Next.js source (in /source) on GitHub's servers and commits the
+# regenerated /public back to the repo. Hostinger then pulls the repo and runs
+# the lightweight Node app (server.js) — it never installs the Next toolchain,
+# which is what caused the "Invalid Version" error.
 
 on:
   push:
     branches: [main]
+    paths:
+      - "source/**"
+      - ".github/workflows/deploy.yml"
   workflow_dispatch:
 
+permissions:
+  contents: write
+
+concurrency:
+  group: build-public
+  cancel-in-progress: true
+
 jobs:
-  build-and-deploy:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -19,19 +30,25 @@ jobs:
         with:
           node-version: 20
           cache: npm
+          cache-dependency-path: source/package-lock.json
 
-      - name: Install dependencies
+      - name: Install source dependencies
+        working-directory: source
         run: npm ci
 
       - name: Build static export
+        working-directory: source
         run: npm run build
 
-      - name: Deploy ./out to Hostinger via FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          local-dir: ./out/
-          # Adjust if your site lives in a subfolder (e.g. /domains/yourdomain/public_html/)
-          server-dir: /public_html/
+      - name: Sync build into /public
+        run: |
+          rm -rf public
+          cp -R source/out public
+
+      - name: Commit regenerated /public
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add public
+          git diff --cached --quiet || git commit -m "chore: rebuild /public [skip ci]"
+          git push

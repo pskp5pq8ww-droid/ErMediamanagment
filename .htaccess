@@ -1,0 +1,8 @@
+# Fallback for plain Apache hosting: route all requests into /public.
+# (When running as a Hostinger Node.js app, server.js serves /public and this
+# file is ignored. Kept so the site also works if served as static files.)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ /public/$1 [NC,L,QSA]
+</IfModule>

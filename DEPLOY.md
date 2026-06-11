@@ -1,61 +1,66 @@
-# Deploying to Hostinger
+# Deploying to Hostinger (Node.js app)
 
-This is a **static website** (Next.js static export). Hostinger only needs to
-serve plain HTML/CSS/JS files — it must **not** run `npm install` or `next build`.
+This repo is structured like a lightweight **Node.js app** so it deploys cleanly
+on Hostinger — the same pattern as the `headlights` project.
 
-> The `npm error Invalid Version:` you saw happens when Hostinger tries to build
-> the project with its own (old) `npm`. You don't need that step at all.
+## How it works
 
----
+```
+/                  ← Hostinger Node.js app root
+  server.js        ← tiny Node server that serves /public (no dependencies)
+  package.json     ← start: node server.js · engines node >=18 · NO build framework
+  public/          ← the PREBUILT static site (committed) — this is what visitors see
+  .htaccess        ← fallback so it also works as plain static hosting
+/source/           ← the Next.js project (develop + build here)
+```
 
-## Option 1 — Manual upload (simplest)
+Hostinger only runs `npm install` (installs nothing — there are no dependencies)
+then `npm start` → `node server.js`. It never builds Next.js, so the old
+`npm error Invalid Version:` cannot happen.
 
-1. Build the site locally:
-   ```bash
-   npm install
-   npm run build
-   ```
-   This creates an `out/` folder with the finished static site.
-2. In Hostinger → **hPanel → File Manager** (or via FTP), open `public_html`.
-3. Upload the **contents** of `out/` into `public_html` (not the `out` folder
-   itself — the `index.html`, `_next/`, `portal/`, `admin/` etc. should sit
-   directly inside `public_html`).
+## Hostinger setup (one time)
 
-A ready-made zip of `out/` was generated at `~/Downloads/era-site-static.zip`.
-You can upload that zip in File Manager and "Extract" it inside `public_html`.
+In hPanel → **Advanced → Node.js** (or "Setup Node.js App"):
 
-**Important:** if you previously set this up as a "Node.js app" or enabled a Git
-auto-build in Hostinger, disable/remove that — it's what runs npm and fails.
-Use plain static hosting.
+- **Application root:** the repo folder (where `server.js` and `package.json` are)
+- **Application startup file:** `server.js`
+- **Node version:** 18 or newer
+- Then **Run NPM Install**, and **Start/Restart** the app.
 
----
+If you deploy via Git, point Hostinger at this repo's `main` branch and restart
+the app after each pull.
 
-## Option 2 — Automatic deploy on every push (recommended)
+## Making changes
 
-A GitHub Action (`.github/workflows/deploy.yml`) builds the site on GitHub's
-servers and uploads `out/` to Hostinger over FTP. Set it up once:
+Edit the site in `/source`, then regenerate `/public`:
 
-1. In Hostinger → **hPanel → Files → FTP Accounts**, note your **FTP hostname**,
-   **username**, and **password**.
-2. In GitHub → your repo → **Settings → Secrets and variables → Actions → New
-   repository secret**, add:
-   - `FTP_SERVER` — e.g. `ftp.yourdomain.com` (or the IP Hostinger gives)
-   - `FTP_USERNAME` — your FTP username
-   - `FTP_PASSWORD` — your FTP password
-3. If your site is in a subfolder, edit `server-dir` in the workflow (default is
-   `/public_html/`).
-4. Push to `main` (or run the workflow manually from the **Actions** tab).
+```bash
+npm run rebuild     # builds /source and copies the result into /public
+git add -A && git commit -m "update site" && git push
+```
 
-From then on, every push builds and deploys automatically — Hostinger never runs
-npm.
+(Run `npm install` once inside `/source` first if you haven't.)
 
----
+On Hostinger, restart the Node app (or let Git auto-deploy) to serve the new files.
+
+### Automatic builds (optional)
+
+`.github/workflows/deploy.yml` rebuilds `/public` on GitHub whenever you push
+changes under `/source`, and commits the result back. With Git deployment
+enabled on Hostinger, your edits in `/source` flow to production automatically.
+
+## Local preview
+
+```bash
+node server.js              # serves /public exactly like Hostinger  → http://localhost:8080
+# or, for live editing with hot reload:
+cd source && npm run dev    # Next.js dev server → http://localhost:3000
+```
 
 ## Routes
 
-- `/`        — landing page
-- `/portal`  — Client Portal (demo)
-- `/admin`   — ERA Admin (demo)
+`/` (landing) · `/portal` (Client Portal demo) · `/admin` (ERA Admin demo).
+`trailingSlash` is on, so `server.js` resolves `/portal` → `public/portal/index.html`.
 
-`trailingSlash` is enabled, so these resolve to `/portal/index.html` etc., which
-works on Hostinger's Apache without extra rules.
+> ⚠️ `/portal` and `/admin` are **demos** — no authentication, database or access
+> control yet. Add those before using real data.
