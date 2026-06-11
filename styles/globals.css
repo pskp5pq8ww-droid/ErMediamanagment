@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --glow-blue: rgba(0, 120, 255, 0.45);
+  --glow-cyan: rgba(0, 216, 255, 0.35);
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-bg-950 text-ink-300 font-sans antialiased;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(
+        1200px 700px at 50% -10%,
+        rgba(0, 123, 255, 0.12),
+        transparent 60%
+      ),
+      radial-gradient(
+        900px 600px at 85% 10%,
+        rgba(0, 216, 255, 0.07),
+        transparent 55%
+      );
+  }
+
+  ::selection {
+    background: rgba(0, 123, 255, 0.35);
+    color: #ffffff;
+  }
+
+  /* Minimal dark scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #050b18;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 123, 255, 0.4);
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply text-ink-100;
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  /* Centered content shell */
+  .shell {
+    @apply mx-auto w-full max-w-content px-6 md:px-10;
+  }
+
+  /* Glassmorphism surface used sparingly for cards / portal panels */
+  .glass {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  /* Subtle uppercase eyebrow label */
+  .eyebrow {
+    @apply text-xs font-medium uppercase tracking-[0.3em] text-blue-400;
+  }
+
+  /* Electric accent applied to key words inside storytelling copy */
+  .accent {
+    @apply text-transparent bg-clip-text;
+    background-image: linear-gradient(120deg, #1e8cff, #38e8ff);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .glow-text {
+    text-shadow: 0 0 40px rgba(0, 123, 255, 0.45);
+  }
+}
+
+/* Respect users who prefer reduced motion: kill all non-essential motion. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
