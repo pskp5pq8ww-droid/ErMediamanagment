@@ -10,6 +10,14 @@ const OBJECTIVES = [
   "Enable growth.",
 ];
 
+const SYSTEM_LAYERS = [
+  "Data",
+  "Workflows",
+  "Portals",
+  "Automation",
+  "Growth media",
+];
+
 export function BGSProductSection() {
   return (
     <section
@@ -42,12 +50,27 @@ export function BGSProductSection() {
 
         <Reveal delay={0.1}>
           <p className="mt-14 max-w-3xl text-xl leading-relaxed text-ink-300 md:text-2xl">
-            BGS™ is the system ERA Digital Management uses to turn manual
-            operations into{" "}
+            BGS™ is the framework ERA uses to transform manual operations,
+            scattered data and disconnected tools into{" "}
             <span className="accent">intelligent digital infrastructure</span>.
-            It connects data, workflows, customer information, reporting and
-            automation into one clear business system.
+            It connects workflows, customer information, reporting, automation
+            and digital assets into one clear business system.
           </p>
+        </Reveal>
+
+        <Reveal
+          as="ul"
+          stagger={0.06}
+          className="mt-10 flex flex-wrap gap-2"
+        >
+          {SYSTEM_LAYERS.map((layer) => (
+            <li
+              key={layer}
+              className="rounded-lg border border-blue-400/20 bg-blue-400/[0.06] px-4 py-2 text-sm font-medium text-cyan-400"
+            >
+              {layer}
+            </li>
+          ))}
         </Reveal>
 
         <Reveal delay={0.05}>

@@ -20,9 +20,9 @@ export function PortalPreview() {
             </Reveal>
             <Reveal delay={0.1}>
               <p className="mt-6 max-w-lg text-lg leading-relaxed text-ink-300">
-                Welcome to your ERA Portal. Track your active systems, request
-                updates, report issues and monitor the progress of your Business
-                Growth System.
+                ERA is not only a landing page. Clients can track active
+                systems, request updates, report issues and monitor the progress
+                of their Business Growth System.
               </p>
             </Reveal>
 
@@ -32,13 +32,13 @@ export function PortalPreview() {
                   href="/portal"
                   className="rounded-full bg-blue-gradient px-6 py-3 text-sm font-semibold text-bg-950 transition-transform hover:scale-[1.03]"
                 >
-                  Open Client Portal
+                  Open portal demo
                 </Link>
                 <Link
                   href="/admin"
                   className="rounded-full border border-line px-6 py-3 text-sm font-semibold text-ink-100 transition-colors hover:border-blue-400/50"
                 >
-                  View ERA Admin
+                  View admin demo
                 </Link>
               </div>
               <p className="mt-4 text-xs uppercase tracking-[0.25em] text-ink-500">

@@ -2,29 +2,27 @@
 
 import { Reveal } from "@/components/Reveal";
 
-const PROBLEMS = [
-  "Too much time spent on repetitive admin",
-  "Customer information scattered across tools",
-  "Manual reports and delayed visibility",
-  "Data trapped in photos, spreadsheets and inboxes",
-  "Teams depending on people instead of systems",
-  "Missed sales opportunities because client data is not organised",
+const INPUTS = [
+  "Bookings",
+  "Forms",
+  "Photos",
+  "Spreadsheets",
+  "Messages",
+  "Customer data",
 ];
 
-const SOLUTIONS = [
-  "Centralised business portals",
-  "Clean client databases",
-  "Automated document and report generation",
-  "Real-time dashboards",
-  "Smart filtering of customers and leads",
-  "Workflow automation",
-  "Better visibility for better decisions",
-  "Growth systems built around the business",
+const OUTPUTS = [
+  "Portals",
+  "Databases",
+  "Dashboards",
+  "Reports",
+  "Automations",
+  "Growth assets",
 ];
 
 export function ProblemSolutionSection() {
   return (
-    <section id="solutions" className="relative py-32 md:py-40">
+    <section id="solutions" className="relative py-28 md:py-36">
       <div className="shell">
         <Reveal>
           <h2 className="max-w-4xl text-3xl font-semibold leading-[1.1] tracking-tightest text-ink-100 sm:text-4xl md:text-5xl">
@@ -34,60 +32,70 @@ export function ProblemSolutionSection() {
           </h2>
         </Reveal>
 
-        <div className="mt-16 grid gap-6 lg:grid-cols-2 lg:gap-8">
-          {/* Problems */}
-          <Reveal className="rounded-3xl border border-dashed border-white/10 bg-white/[0.015] p-8 md:p-10">
-            <p className="text-xs font-medium uppercase tracking-[0.25em] text-ink-500">
-              Problems
-            </p>
-            <ul className="mt-7 space-y-4">
-              {PROBLEMS.map((p) => (
-                <li key={p} className="flex items-start gap-3 text-base text-ink-300 md:text-lg">
-                  <span
-                    aria-hidden
-                    className="mt-1.5 grid h-4 w-4 shrink-0 place-items-center rounded-full border border-white/15 text-[10px] text-ink-500"
-                  >
-                    ×
-                  </span>
-                  {p}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
+        <Reveal delay={0.08}>
+          <div className="mt-16 grid gap-5 lg:grid-cols-[1fr_auto_1fr] lg:items-center">
+            <FlowColumn label="raw business inputs" items={INPUTS} />
 
-          {/* BGS Solutions */}
-          <Reveal
-            delay={0.1}
-            className="glass relative overflow-hidden rounded-3xl p-8 md:p-10"
-          >
-            <div
-              aria-hidden
-              className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full blur-3xl"
-              style={{
-                background:
-                  "radial-gradient(circle, rgba(0,123,255,0.3), transparent 65%)",
-              }}
-            />
-            <p className="text-xs font-medium uppercase tracking-[0.25em] text-blue-400">
-              BGS Solutions
-            </p>
-            <ul className="mt-7 space-y-4">
-              {SOLUTIONS.map((s) => (
-                <li key={s} className="flex items-start gap-3 text-base text-ink-100 md:text-lg">
-                  <span
-                    aria-hidden
-                    className="mt-1 grid h-4 w-4 shrink-0 place-items-center rounded-full bg-blue-gradient text-[10px] font-bold text-bg-950"
-                  >
-                    ✓
-                  </span>
-                  {s}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        </div>
+            <div className="relative mx-auto grid h-32 w-32 place-items-center rounded-full border border-blue-400/30 bg-blue-400/[0.08] text-center shadow-glow md:h-40 md:w-40">
+              <div
+                aria-hidden
+                className="absolute inset-[-22px] rounded-full border border-cyan-400/10"
+              />
+              <p className="text-3xl font-semibold tracking-tight text-ink-100 md:text-4xl">
+                BGS<span className="align-super text-sm text-blue-400">™</span>
+              </p>
+            </div>
+
+            <FlowColumn label="connected growth system" items={OUTPUTS} active />
+          </div>
+        </Reveal>
+
+        <Reveal delay={0.1}>
+          <p className="mt-10 max-w-3xl text-xl leading-relaxed text-ink-300 md:text-2xl">
+            ERA manages the digital environment businesses need to operate,
+            communicate, sell and grow.
+          </p>
+        </Reveal>
       </div>
     </section>
+  );
+}
+
+function FlowColumn({
+  label,
+  items,
+  active = false,
+}: {
+  label: string;
+  items: string[];
+  active?: boolean;
+}) {
+  return (
+    <div
+      className={`rounded-2xl border p-5 md:p-6 ${
+        active
+          ? "border-blue-400/25 bg-blue-400/[0.05]"
+          : "border-line bg-white/[0.018]"
+      }`}
+    >
+      <p
+        className={`font-mono text-xs uppercase tracking-[0.22em] ${
+          active ? "text-cyan-400" : "text-ink-500"
+        }`}
+      >
+        {label}
+      </p>
+      <div className="mt-5 grid gap-2 sm:grid-cols-2">
+        {items.map((item) => (
+          <div
+            key={item}
+            className="rounded-lg border border-line bg-bg-900/70 px-4 py-3 text-sm font-medium text-ink-300"
+          >
+            {item}
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }
 

@@ -13,7 +13,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "ERA Digital Management — Business Growth Systems",
   description:
-    "ERA Digital Management builds digital systems that help Australian businesses save time, reduce costs and grow with clarity. Powered by BGS™ — Business Growth Systems.",
+    "ERA Digital Management builds Business Growth Systems that connect operations, data, automation and digital assets so businesses can save time, reduce costs and grow with clarity.",
   keywords: [
     "digital systems",
     "business infrastructure",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "ERA Digital Management — Business Growth Systems",
     description:
-      "We turn manual operations into intelligent digital infrastructure. Powered by BGS™.",
+      "Digital management for businesses that need connected operations, automation, visibility and growth systems.",
     type: "website",
   },
 };

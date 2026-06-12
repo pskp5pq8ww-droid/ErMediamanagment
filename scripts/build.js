@@ -17,13 +17,21 @@ function run(cmd) {
   execSync(cmd, { cwd: SOURCE, stdio: "inherit" });
 }
 
+function hasInstalledNext() {
+  return fs.existsSync(path.join(SOURCE, "node_modules", "next", "package.json"));
+}
+
 function hasPrebuilt() {
   return fs.existsSync(path.join(PUBLIC, "index.html"));
 }
 
 try {
   console.log("→ Building Next.js site from /source ...");
-  run("npm install --no-audit --no-fund");
+  if (hasInstalledNext()) {
+    console.log("→ Using existing /source/node_modules install.");
+  } else {
+    run("npm install --no-audit --no-fund");
+  }
   run("npm run build");
 
   if (!fs.existsSync(path.join(OUT, "index.html"))) {

@@ -68,13 +68,20 @@ export function HeroIntro() {
       <h1
         data-line
         data-animate
-        className="relative z-10 mt-5 max-w-3xl text-2xl font-medium leading-snug tracking-tight text-ink-100 sm:text-3xl md:text-4xl"
+        className="relative z-10 mt-5 max-w-4xl text-4xl font-semibold leading-[1.02] tracking-tightest text-ink-100 sm:text-5xl md:text-6xl lg:text-7xl"
       >
-        We build digital systems that help businesses{" "}
-        <span className="accent">save time</span>,{" "}
-        <span className="accent">reduce costs</span> and{" "}
-        <span className="accent">grow with clarity</span>.
+        A new ERA for{" "}
+        <span className="accent">business operations</span>.
       </h1>
+
+      <p
+        data-line
+        data-animate
+        className="relative z-10 mt-7 max-w-2xl text-lg leading-relaxed text-ink-300 md:text-xl"
+      >
+        ERA Digital Management builds BGS™ — Business Growth Systems that help
+        businesses save time, reduce costs and grow with clarity.
+      </p>
 
       <a
         data-scroll
@@ -83,7 +90,7 @@ export function HeroIntro() {
         className="group absolute bottom-10 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-3 text-ink-500 transition-colors hover:text-ink-300"
       >
         <span className="text-xs uppercase tracking-[0.3em]">
-          Scroll to explore
+          Scroll to discover BGS™
         </span>
         <span className="animate-bob text-blue-400" aria-hidden>
           <svg

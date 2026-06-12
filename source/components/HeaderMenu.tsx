@@ -9,9 +9,10 @@ type NavItem = { label: string; href: string };
 // First version: links simply scroll to sections on the landing page.
 // Using "/#id" so they also work from the /portal and /admin routes.
 const NAV: NavItem[] = [
-  { label: "Product", href: "/#product" },
   { label: "Problems", href: "/#problem" },
-  { label: "BGS", href: "/#solutions" },
+  { label: "BGS", href: "/#product" },
+  { label: "Proof", href: "/#case-study" },
+  { label: "Modules", href: "/#modules" },
   { label: "Portal", href: "/#portal" },
   { label: "Contact", href: "/#contact" },
 ];
@@ -112,8 +113,8 @@ export function HeaderMenu() {
           </ul>
 
           <p className="mt-12 max-w-xs text-sm text-ink-500">
-            ERA Digital Management — Business Growth Systems for Australian
-            businesses.
+            ERA Digital Management — digital management and Business Growth
+            Systems for Australian businesses.
           </p>
         </nav>
       </div>

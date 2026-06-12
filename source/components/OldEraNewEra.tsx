@@ -28,12 +28,10 @@ export function OldEraNewEra() {
     const pinEl = pin.current;
     if (!el || !pinEl) return;
 
-    if (prefersReducedMotion()) {
+    if (prefersReducedMotion() || isMobile()) {
       setReduced(true);
       return;
     }
-
-    const mobile = isMobile();
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
@@ -47,8 +45,6 @@ export function OldEraNewEra() {
           anticipatePin: 1,
         },
       });
-
-      const logoBlur = mobile ? "blur(0px)" : "blur(16px)";
 
       tl
         // 1 — the old era was manual
@@ -64,7 +60,7 @@ export function OldEraNewEra() {
         // 3 — logo + glow reveal
         .fromTo(
           "[data-logo]",
-          { opacity: 0, scale: 0.7, filter: logoBlur },
+          { opacity: 0, scale: 0.7, filter: "blur(16px)" },
           { opacity: 1, scale: 1, filter: "blur(0px)", duration: 1.6 },
         )
         .fromTo(
@@ -97,7 +93,7 @@ export function OldEraNewEra() {
     return () => ctx.revert();
   }, []);
 
-  // ---- Reduced-motion / static fallback ----------------------------------
+  // ---- Reduced-motion / mobile static fallback ----------------------------
   if (reduced) {
     return (
       <section id="newera" className="relative py-32 text-center md:py-40">
