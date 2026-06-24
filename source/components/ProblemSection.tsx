@@ -3,10 +3,26 @@
 import { Reveal } from "@/components/Reveal";
 
 const PAIN_LINES = [
-  "Too much admin.",
-  "Too many tools.",
-  "Too little visibility.",
-  "Too much time lost.",
+  {
+    title: "Too much admin.",
+    copy: "Repeated manual work absorbs hours that should be spent serving customers and improving the business.",
+    tone: "bg-[#FF453A]",
+  },
+  {
+    title: "Too many tools.",
+    copy: "Messages, spreadsheets, calendars and software all hold a different piece of the operation.",
+    tone: "bg-[#FF9F0A]",
+  },
+  {
+    title: "Too little visibility.",
+    copy: "Owners and managers cannot see what is happening quickly enough to make confident decisions.",
+    tone: "bg-[#BF5AF2]",
+  },
+  {
+    title: "Too much time lost.",
+    copy: "Every workaround creates another delay, another duplicated task and another hidden cost.",
+    tone: "bg-[#FF375F]",
+  },
 ];
 
 const HIDDEN_COSTS = [
@@ -46,25 +62,25 @@ export function ProblemSection() {
         <Reveal
           as="ul"
           stagger={0.12}
-          className="mt-16 grid gap-4 md:grid-cols-2"
+          className="mt-16 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
         >
           {PAIN_LINES.map((line) => (
             <li
-              key={line}
-              className="rounded-lg border border-line bg-white/[0.025] px-5 py-6 text-2xl font-medium tracking-tight text-ink-100 md:text-3xl"
+              key={line.title}
+              className="group rounded-2xl border border-line bg-white/[0.025] px-5 py-6 transition-colors hover:border-blue-400/30"
             >
-              {line}
+              <span
+                aria-hidden
+                className={`block h-2.5 w-2.5 rounded-full ${line.tone}`}
+              />
+              <h3 className="mt-6 text-xl font-semibold text-ink-100">
+                {line.title}
+              </h3>
+              <p className="mt-4 text-sm leading-relaxed text-ink-500">
+                {line.copy}
+              </p>
             </li>
           ))}
-        </Reveal>
-
-        <Reveal delay={0.05} className="mt-12">
-          <p className="max-w-3xl text-2xl font-medium leading-snug text-ink-100 md:text-3xl">
-            The cost is not always visible on the screen.
-            <span className="block text-ink-300">
-              It shows up in the way the business feels every week.
-            </span>
-          </p>
         </Reveal>
 
         <Reveal

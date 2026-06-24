@@ -2,15 +2,18 @@
 
 import { Reveal } from "@/components/Reveal";
 
-const TOOLS = [
-  { label: "Staff shifts", detail: "Roster app" },
-  { label: "WhatsApp messages", detail: "Daily requests" },
-  { label: "Inventory", detail: "Spreadsheet" },
-  { label: "Accounting", detail: "Separate software" },
-  { label: "Bookings", detail: "Calendar tool" },
-  { label: "Customer data", detail: "Scattered notes" },
-  { label: "Reports", detail: "Manual export" },
-  { label: "Marketing content", detail: "Separate folders" },
+const DISCONNECTED_TOOLS = [
+  { label: "Staff shifts", detail: "Roster app", tone: "bg-[#FF9F0A]" },
+  { label: "WhatsApp messages", detail: "Daily requests", tone: "bg-[#30D158]" },
+  { label: "Inventory", detail: "Spreadsheet", tone: "bg-[#34C759]" },
+  { label: "Accounting", detail: "Separate software", tone: "bg-[#BF5AF2]" },
+];
+
+const CONNECTED_OUTPUTS = [
+  { label: "Bookings", detail: "Centralised", tone: "bg-cyan-400" },
+  { label: "Customer data", detail: "Organised", tone: "bg-cyan-400" },
+  { label: "Reports", detail: "Instant", tone: "bg-cyan-400" },
+  { label: "Automations", detail: "Connected", tone: "bg-cyan-400" },
 ];
 
 const COSTS = [
@@ -24,7 +27,7 @@ const COSTS = [
 
 export function BusinessChaosSection() {
   return (
-    <section id="business-chaos" className="relative overflow-hidden py-28 md:py-40">
+    <section id="chaos" className="relative overflow-hidden py-28 md:py-40">
       <div
         aria-hidden
         className="pointer-events-none absolute left-1/2 top-1/2 h-[70vmin] w-[70vmin] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-30 blur-[90px]"
@@ -93,7 +96,7 @@ export function BusinessChaosSection() {
 
                 <div className="relative mt-7 grid flex-1 items-center gap-4 sm:grid-cols-[1fr_auto_1fr]">
                   <div className="grid gap-3">
-                    {TOOLS.slice(0, 4).map((tool, index) => (
+                    {DISCONNECTED_TOOLS.map((tool, index) => (
                       <ToolCard key={tool.label} {...tool} index={index} />
                     ))}
                   </div>
@@ -120,8 +123,8 @@ export function BusinessChaosSection() {
                   </div>
 
                   <div className="grid gap-3">
-                    {TOOLS.slice(4).map((tool, index) => (
-                      <ToolCard key={tool.label} {...tool} index={index + 4} />
+                    {CONNECTED_OUTPUTS.map((tool, index) => (
+                      <ToolCard key={tool.label} {...tool} index={index + 4} active />
                     ))}
                   </div>
                 </div>
@@ -156,20 +159,28 @@ function ToolCard({
   label,
   detail,
   index,
+  tone,
+  active = false,
 }: {
   label: string;
   detail: string;
   index: number;
+  tone: string;
+  active?: boolean;
 }) {
   const drift = index % 2 === 0 ? "-translate-x-0" : "sm:translate-x-5";
 
   return (
     <div
-      className={`relative rounded-lg border border-white/10 bg-bg-900/75 px-4 py-3 shadow-card backdrop-blur ${drift}`}
+      className={`relative rounded-lg border px-4 py-3 shadow-card backdrop-blur ${drift} ${
+        active
+          ? "border-cyan-400/20 bg-cyan-400/[0.06]"
+          : "border-white/10 bg-bg-900/75"
+      }`}
     >
       <span
         aria-hidden
-        className="absolute left-3 top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-blue-400 shadow-glow"
+        className={`absolute left-3 top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full shadow-glow ${tone}`}
       />
       <div className="pl-4">
         <p className="text-sm font-medium text-ink-100">{label}</p>

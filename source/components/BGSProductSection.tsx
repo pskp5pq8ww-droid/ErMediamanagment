@@ -18,6 +18,19 @@ const SYSTEM_LAYERS = [
   "Growth media",
 ];
 
+const ECOSYSTEM_MODULES = [
+  "Customers",
+  "Team",
+  "Bookings",
+  "Inventory",
+  "Reports",
+  "Tasks",
+  "Documents",
+  "Automations",
+  "Payments",
+  "Notifications",
+];
+
 export function BGSProductSection() {
   return (
     <section
@@ -86,6 +99,32 @@ export function BGSProductSection() {
               className="rounded-2xl border border-line bg-glass px-6 py-7 text-2xl font-semibold tracking-tight text-ink-100"
             >
               {o}
+            </li>
+          ))}
+        </Reveal>
+
+        <Reveal delay={0.12}>
+          <div className="mx-auto mt-16 max-w-2xl rounded-2xl border border-blue-400/20 bg-blue-400/[0.045] px-5 py-6 text-center shadow-glow md:px-8">
+            <p className="font-mono text-xs uppercase tracking-[0.24em] text-cyan-400">
+              BGS Ecosystem
+            </p>
+            <p className="mt-2 text-2xl font-semibold text-ink-100 md:text-4xl">
+              One operating layer for the moving parts of the business.
+            </p>
+          </div>
+        </Reveal>
+
+        <Reveal
+          as="ul"
+          stagger={0.04}
+          className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5"
+        >
+          {ECOSYSTEM_MODULES.map((module) => (
+            <li
+              key={module}
+              className="rounded-xl border border-line bg-white/[0.025] px-4 py-5 text-center text-sm font-medium text-ink-300 transition-colors hover:border-blue-400/40 hover:bg-blue-400/[0.06] hover:text-ink-100"
+            >
+              {module}
             </li>
           ))}
         </Reveal>

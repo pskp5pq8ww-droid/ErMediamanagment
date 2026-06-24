@@ -6,23 +6,36 @@ import { EraLogo } from "@/components/EraLogo";
 
 type NavItem = { label: string; href: string };
 
-// First version: links simply scroll to sections on the landing page.
-// Using "/#id" so they also work from the /portal and /admin routes.
 const NAV: NavItem[] = [
   { label: "Problems", href: "/#problem" },
-  { label: "BGS", href: "/#product" },
+  { label: "BGS™", href: "/#product" },
+  { label: "Product", href: "/#demo" },
+  { label: "Industries", href: "/#industries" },
   { label: "Proof", href: "/#case-study" },
-  { label: "Modules", href: "/#modules" },
-  { label: "Portal", href: "/#portal" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Process", href: "/#process" },
 ];
 
 export function HeaderMenu() {
   const [open, setOpen] = useState(false);
+  const [progress, setProgress] = useState(0);
 
   const close = useCallback(() => setOpen(false), []);
 
-  // Lock body scroll + close on Escape while the overlay is open.
+  useEffect(() => {
+    const update = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0);
+    };
+
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
   useEffect(() => {
     if (!open) return;
     const prev = document.body.style.overflow;
@@ -39,15 +52,42 @@ export function HeaderMenu() {
 
   return (
     <>
-      {/* Minimal header — only the hamburger, top-left. */}
-      <header className="fixed inset-x-0 top-0 z-50">
-        <div className="flex items-center justify-between px-5 py-5 md:px-8 md:py-6">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.06] bg-bg-950/70 backdrop-blur-xl">
+        <div
+          aria-hidden
+          className="absolute left-0 top-0 h-0.5 bg-blue-gradient"
+          style={{ width: `${progress}%` }}
+        />
+        <div className="shell flex h-20 items-center justify-between gap-6">
+          <Link href="/#top" className="shrink-0" aria-label="ERA home">
+            <EraLogo className="h-7 w-auto text-blue-400 [filter:drop-shadow(0_0_24px_rgba(0,123,255,0.35))]" />
+          </Link>
+
+          <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">
+            {NAV.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="text-[13px] font-medium text-ink-300 transition-colors hover:text-ink-100"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+
+          <Link
+            href="/#contact"
+            className="hidden rounded-full bg-blue-gradient px-5 py-2.5 text-sm font-semibold text-bg-950 shadow-[0_0_40px_rgba(0,120,255,0.3)] transition-transform hover:scale-[1.03] lg:inline-flex"
+          >
+            Get started
+          </Link>
+
           <button
             type="button"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="group relative grid h-11 w-11 place-items-center rounded-full border border-line bg-glass backdrop-blur-md transition-colors hover:border-blue-400/50"
+            className="group relative grid h-11 w-11 place-items-center rounded-full border border-line bg-glass backdrop-blur-md transition-colors hover:border-blue-400/50 lg:hidden"
           >
             <span className="sr-only">Menu</span>
             <span className="relative block h-[14px] w-5">

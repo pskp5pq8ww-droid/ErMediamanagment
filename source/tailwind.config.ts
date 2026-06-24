@@ -55,7 +55,7 @@ const config: Config = {
         ],
       },
       letterSpacing: {
-        tightest: "-0.04em",
+        tightest: "0",
       },
       maxWidth: {
         content: "1200px",
@@ -86,11 +86,21 @@ const config: Config = {
           "0%": { transform: "translate3d(-4%, -2%, 0) scale(1.1)" },
           "100%": { transform: "translate3d(4%, 2%, 0) scale(1.15)" },
         },
+        float: {
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(-14px)" },
+        },
+        "float-slow": {
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(16px)" },
+        },
       },
       animation: {
         bob: "bob 2.4s ease-in-out infinite",
         "glow-pulse": "glow-pulse 6s ease-in-out infinite",
         "gradient-drift": "gradient-drift 18s ease-in-out infinite alternate",
+        float: "float 7s ease-in-out infinite",
+        "float-slow": "float-slow 8s ease-in-out infinite",
       },
     },
   },
